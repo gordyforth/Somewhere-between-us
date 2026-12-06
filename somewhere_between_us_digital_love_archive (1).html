@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOMEWHERE BETWEEN US. An Archive by Tobby Ash, Dedicated to Ivy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pure-white: #FFFFFF;
+      --off-white: #FAF8F6;
+      --crimson: #A4162A;
+      --burgundy: #751B2B;
+      --muted-rose: #C77C85;
+      --dark-text: #292323;
+      --soft-gray: #99918F;
+      --border-hairline: rgba(164, 22, 42, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--pure-white);
+      color: var(--dark-text);
+      font-family: 'Lora', Georgia, serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Subtle archival paper grain overlay */
+    .paper-texture {
+      background-image: radial-gradient(rgba(164, 22, 42, 0.03) 1px, transparent 0),
+                        radial-gradient(rgba(41, 35, 35, 0.025) 1px, transparent 0);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-literary {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-script {
+      font-family: 'Pinyon Script', cursive;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Editorial hairline borders */
+    .hairline-border {
+      border: 1px solid rgba(164, 22, 42, 0.2);
+    }
+
+    .hairline-top {
+      border-top: 1px solid rgba(164, 22, 42, 0.2);
+    }
+
+    .hairline-bottom {
+      border-bottom: 1px solid rgba(164, 22, 42, 0.2);
+    }
+
+    /* Animated rule */
+    @keyframes drawLine {
+      0% { transform: scaleX(0); opacity: 0; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+
+    .animate-draw-line {
+      transform-origin: center;
+      animation: drawLine 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Rose gentle breathing animation */
+    @keyframes roseSway {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+      50% { transform: rotate(1.5deg) translateY(-4px); }
+    }
+
+    .rose-sway {
+      transform-origin: bottom center;
+      animation: roseSway 7s ease-in-out infinite;
+    }
+
+    @keyframes petalPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
+    .rose-bloom {
+      transform-origin: center;
+      animation: petalPulse 6s ease-in-out infinite;
+    }
+
+    /* Floating falling petals */
+    @keyframes fallDrift {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(105vh) translateX(65px) rotate(320deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-petal {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: fallDrift linear infinite;
+    }
+
+    /* Fade up reveal on scroll */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive Memory Card Flip / Reveal */
+    .memory-card {
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .memory-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px -12px rgba(117, 27, 43, 0.12);
+      border-color: rgba(164, 22, 42, 0.45);
+    }
+
+    /* Envelope tactile design & flap animation */
+    .envelope-wrapper {
+      perspective: 1000px;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .envelope-card:hover .envelope-flap,
+    .envelope-card.is-open .envelope-flap {
+      transform: rotateX(175deg);
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px -15px rgba(164, 22, 42, 0.16);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(164, 22, 42, 0.35);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A4162A;
+    }
+
+    /* Drop cap styling for letters */
+    .editorial-dropcap::first-letter {
+      font-family: 'Playfair Display', Georgia, serif;
+      float: left;
+      font-size: 3.6rem;
+      line-height: 0.85;
+      padding-right: 0.65rem;
+      padding-top: 0.2rem;
+      color: #A4162A;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="paper-texture selection:bg-[#A4162A] selection:text-white">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] bg-transparent z-50 pointer-events-none">
+    <div id="reading-progress" class="h-full bg-[#A4162A] transition-all duration-150 ease-out" style="width: 0%;"></div>
+  </div>
+
+  <!-- Ambient Floating Petals Layer -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <!-- Floating Navigation Trigger & Back-To-Top -->
+  <header id="floating-nav" class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-8 pointer-events-none transition-opacity duration-500 opacity-0">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <button onclick="scrollToTop()" class="pointer-events-auto bg-white/90 backdrop-blur-md px-4 py-2 rounded-full hairline-border shadow-sm text-xs tracking-[0.22em] uppercase text-[#292323] hover:text-[#A4162A] transition-colors font-literary font-semibold">
+        Somewhere Between Us.
+      </button>
+
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <button onclick="toggleDrawer(true)" class="bg-white/95 backdrop-blur-md px-4 py-2 rounded-full hairline-border shadow-sm flex items-center gap-2.5 text-xs tracking-[0.2em] uppercase text-[#A4162A] hover:bg-[#A4162A] hover:text-white transition-all duration-300 font-literary font-semibold">
+          <span>Chapters</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Chapter Index Drawer -->
+  <div id="chapter-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleDrawer(false)" class="absolute inset-0 bg-[#292323]/30 backdrop-blur-xs transition-opacity"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#FAF8F6] border-l border-[#A4162A]/20 shadow-2xl p-6 sm:p-10 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-6 hairline-bottom">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-[#99918F]">Table of Contents</p>
+            <h2 class="font-editorial text-2xl text-[#A4162A] mt-1">Chapters of Us</h2>
+          </div>
+          <button onclick="toggleDrawer(false)" aria-label="Close chapters menu" class="w-10 h-10 rounded-full hairline-border flex items-center justify-center text-[#292323] hover:bg-[#A4162A] hover:text-white transition-colors">
+            ✕
+          </button>
+        </div>
+
+        <nav id="drawer-links" class="mt-6 space-y-1.5"></nav>
+      </div>
+
+      <div class="pt-8 mt-8 hairline-top text-center">
+        <p class="font-literary italic text-sm text-[#99918F]">Every page is open whenever you wish to read it.</p>
+        <p class="font-script text-2xl text-[#A4162A] mt-2">For Ivy — always.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" onclick="scrollToTop()" aria-label="Back to top" class="fixed bottom-6 right-6 z-30 w-11 h-11 rounded-full bg-white/95 backdrop-blur-md hairline-border shadow-md flex items-center justify-center text-[#A4162A] hover:bg-[#A4162A] hover:text-white transition-all duration-300 opacity-0 pointer-events-none">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 0: OPENING EXPERIENCE                                         -->
+  <!-- ===================================================================== -->
+  <section id="opening" class="relative min-h-screen flex flex-col items-center justify-between px-6 py-12 sm:py-16 bg-gradient-to-b from-white via-[#FAF8F6]/60 to-white overflow-hidden">
+    <!-- Top Editorial Archival Stamp -->
+    <div class="text-center z-10 opacity-90">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-[#99918F] font-literary">Private Literary Archive &bull; Vol. I</p>
+    </div>
+
+    <!-- Center Hero Composition -->
+    <div class="max-w-3xl mx-auto text-center z-10 my-auto py-8">
+      <!-- Animated Botanical Red Rose SVG -->
+      <div class="w-24 h-28 sm:w-28 sm:h-32 mx-auto mb-6 rose-sway">
+        <svg viewBox="0 0 120 150" class="w-full h-full overflow-visible" aria-hidden="true">
+          <!-- Stem & Leaves -->
+          <path d="M60 66 C59 92, 62 118, 58 144" stroke="#751B2B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M60 96 C46 90, 36 96, 33 105 C44 107, 54 103, 60 96 Z" fill="none" stroke="#A4162A" stroke-width="1.2"/>
+          <path d="M60 112 C74 105, 84 111, 88 120 C76 122, 66 118, 60 112 Z" fill="none" stroke="#A4162A" stroke-width="1.2"/>
+          <!-- Rose Bloom -->
+          <g class="rose-bloom">
+            <path d="M60 22 C43 22, 34 36, 40 52 C45 64, 75 64, 80 52 C86 36, 77 22, 60 22 Z" fill="#A4162A" opacity="0.14"/>
+            <path d="M60 20 C45 20, 36 33, 41 48 C46 60, 74 60, 79 48 C84 33, 75 20, 60 20 Z" fill="none" stroke="#A4162A" stroke-width="1.5"/>
+            <path d="M44 37 C48 25, 72 25, 76 37 C79 47, 69 56, 60 56 C51 56, 41 47, 44 37 Z" fill="#A4162A" opacity="0.22" stroke="#751B2B" stroke-width="1.3"/>
+            <path d="M50 36 C53 28, 67 28, 70 36 C72 43, 65 49, 60 49 C55 49, 48 43, 50 36 Z" fill="#A4162A" opacity="0.45" stroke="#A4162A" stroke-width="1.2"/>
+            <path d="M55 36 C57 32, 63 32, 65 36 C66 40, 62 43, 60 43 C58 43, 54 40, 55 36 Z" fill="#751B2B"/>
+            <!-- Sepals -->
+            <path d="M60 61 L50 68 L57 60 Z" fill="#751B2B"/>
+            <path d="M60 61 L70 68 L63 60 Z" fill="#751B2B"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Main Editorial Title -->
+      <h1 id="hero-title" class="font-editorial text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-[#A4162A] font-normal leading-[1.12] uppercase">
+        SOMEWHERE<br/>BETWEEN<br/>US.
+      </h1>
+
+      <!-- Slowly Appearing Red Decorative Rule -->
+      <div class="w-32 sm:w-44 h-[1px] bg-[#A4162A] mx-auto my-8 animate-draw-line"></div>
+
+      <!-- Dedication Subtitle -->
+      <p id="hero-subtitle" class="font-literary text-xl sm:text-2xl text-[#292323] leading-relaxed max-w-xl mx-auto font-normal">
+        A little place I've made for you, Ivy.<br/>
+        <span class="italic text-[#751B2B]">For the things I remember, the things I never said, and the little pieces of us that I still carry.</span>
+      </p>
+
+      <!-- Enter Button -->
+      <div class="mt-10 sm:mt-12">
+        <button onclick="enterWorld()" class="group relative inline-flex items-center gap-3 px-8 py-4 bg-white text-[#A4162A] border border-[#A4162A] text-xs sm:text-sm tracking-[0.26em] uppercase font-literary font-semibold hover:bg-[#A4162A] hover:text-white transition-all duration-500 shadow-xs">
+          <span>[ ENTER OUR LITTLE WORLD ]</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Signature Note -->
+    <div class="text-center z-10">
+      <p class="font-literary italic text-base text-[#99918F]">An archive by Tobby Ash.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN ARCHIVE CONTENT                                                  -->
+  <!-- ===================================================================== -->
+  <main id="archive-main" class="relative z-10">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 1: BEFORE YOU READ ANYTHING ELSE (THE FIRST LETTER)         -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="prologue" data-chapter="prologue" class="py-24 sm:py-32 px-6 bg-white hairline-top reveal-section">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-14">
+          <span class="text-xs uppercase tracking-[0.3em] text-[#99918F] block mb-3">Prologue &bull; Opening Letter</span>
+          <h2 id="prologue-title" class="font-editorial text-3xl sm:text-5xl text-[#A4162A] font-normal italic">Before You Read Anything Else.</h2>
+          <div class="w-16 h-[1px] bg-[#A4162A]/40 mx-auto mt-6"></div>
+        </div>
+
+        <article class="bg-[#FAF8F6] hairline-border p-8 sm:p-14 md:p-16 shadow-xs relative">
+          <!-- Subtle corner flourishes -->
+          <div class="absolute top-3 left-3 w-4 h-4 border-t border-l border-[#A4162A]/30"></div>
+          <div class="absolute top-3 right-3 w-4 h-4 border-t border-r border-[#A4162A]/30"></div>
+          <div class="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-[#A4162A]/30"></div>
+          <div class="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-[#A4162A]/30"></div>
+
+          <p class="font-literary italic text-xl text-[#751B2B] mb-8">Dear Ivy,</p>
+
+          <div id="prologue-body" class="space-y-6 text-base sm:text-[17px] leading-[1.95] text-[#292323]"></div>
+
+          <!-- Central Pull Quote -->
+          <blockquote class="my-10 py-6 px-6 sm:px-10 border-y border-[#A4162A]/25 bg-white/80 text-center">
+            <p class="font-literary italic text-xl sm:text-2xl text-[#A4162A] leading-relaxed">
+              “I still love you. I remember us. I cherish what we had. And even if things are different now, I hope we don't lose each other completely.”
+            </p>
+          </blockquote>
+
+          <div class="mt-12 pt-6 hairline-top flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="font-literary italic text-lg text-[#292323]">With love,</p>
+              <p class="font-script text-4xl text-[#A4162A] mt-1">Tobby Ash.</p>
+            </div>
+            <p class="text-xs uppercase tracking-[0.22em] text-[#99918F]">No reply needed &bull; Simply yours to keep</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 2: CHAPTER ONE — THE BEGINNING                              -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="beginning" data-chapter="beginning" class="py-24 sm:py-32 px-6 bg-[#FAF8F6] hairline-top reveal-section">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+          <span class="text-xs uppercase tracking-[0.3em] text-[#A4162A] block mb-3">Chapter I</span>
+          <h2 id="ch1-title" class="font-editorial text-3xl sm:text-5xl text-[#292323] font-normal">Funny How a Circle Brought Me to You.</h2>
+          <p class="font-literary italic text-lg sm:text-xl text-[#99918F] mt-3">On chance introductions, effortless conversation, and recognizing a familiar soul.</p>
+        </div>
+
+        <div id="ch1-narrative" class="max-w-2xl mx-auto space-y-6 text-base sm:text-[17px] leading-[1.9] text-[#292323] mb-16"></div>
+
+        <!-- Featured Pull Quote -->
+        <div class="max-w-2xl mx-auto my-14 text-center px-6 py-8 bg-white hairline-border shadow-xs">
+          <p class="font-editorial italic text-2xl sm:text-3xl text-[#A4162A] leading-snug">
+            “Sometimes, the most unexpected people become the ones you never quite know how to forget.”
+          </p>
+        </div>
+
+        <!-- Decorative Vertical Timeline -->
+        <div class="max-w-2xl mx-auto mt-16 relative">
+          <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-[1px] bg-[#A4162A]/25 transform sm:-translate-x-1/2"></div>
+          <div id="ch1-timeline" class="space-y-12"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 3: CHAPTER TWO — THE LITTLE THINGS                          -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="little-things" data-chapter="little-things" class="py-24 sm:py-32 px-6 bg-white hairline-top reveal-section">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs uppercase tracking-[0.3em] text-[#A4162A] block mb-3">Chapter II</span>
+          <h2 id="ch2-title" class="font-editorial text-3xl sm:text-5xl text-[#292323] font-normal">Small Things, Somehow My Favorite Things.</h2>
+          <p class="font-literary italic text-lg sm:text-xl text-[#99918F] mt-4">
+            A lighter page for all the ridiculous videos, stray cat clips, and zero-effort conversations that quietly became the best part of my day. Tap any card to read the note behind it.
+          </p>
+        </div>
+
+        <div id="little-things-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 4: CHAPTER THREE — OUR DIGITAL DATES                        -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="digital-dates" data-chapter="digital-dates" class="py-24 sm:py-32 px-6 bg-[#FAF8F6] hairline-top reveal-section">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs uppercase tracking-[0.3em] text-[#A4162A] block mb-3">Chapter III</span>
+          <h2 id="ch3-title" class="font-editorial text-3xl sm:text-5xl text-[#292323] font-normal">Digital Places, Real Memories.</h2>
+          <p class="font-literary italic text-lg sm:text-xl text-[#99918F] mt-4">
+            We never needed a grand occasion or a physical table across from each other. A screen was enough when you were on the other side of it.
+          </p>
+        </div>
+
+        <!-- Archive Switcher Tabs -->
+        <div class="flex justify-center gap-4 mb-12">
+          <button id="tab-plato" onclick="switchDigitalArchive('plato')" class="px-6 py-3 text-xs uppercase tracking-[0.24em] font-literary font-semibold transition-all bg-[#A4162A] text-white border border-[#A4162A]">
+            The Plato Archive
+          </button>
+          <button id="tab-roblox" onclick="switchDigitalArchive('roblox')" class="px-6 py-3 text-xs uppercase tracking-[0.24em] font-literary font-semibold transition-all bg-white text-[#292323] border border-[#A4162A]/30 hover:border-[#A4162A]">
+            The Roblox Archive
+          </button>
+        </div>
+
+        <!-- Digital Archive Content Container -->
+        <div id="digital-archive-panel" class="bg-white hairline-border p-8 sm:p-12 shadow-xs"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 5: CHAPTER FOUR — AN HONEST COLLECTION OF MY REGRETS        -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="regrets" data-chapter="regrets" class="py-24 sm:py-32 px-6 bg-white hairline-top reveal-section">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs uppercase tracking-[0.3em] text-[#A4162A] block mb-3">Chapter IV</span>
+          <h2 id="ch4-title" class="font-editorial text-3xl sm:text-5xl text-[#292323] font-normal">An Honest Collection of My Regrets.</h2>
+          <p class="font-literary italic text-lg sm:text-xl text-[#99918F] mt-4">
+            Not to reopen old wounds or rewrite what happened—only to honor what we had with honesty, maturity, and quiet accountability.
+          </p>
+        </div>
+
+        <div id="regrets-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 6: CHAPTER FIVE — IF YOU EVER WONDERED                      -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="wondered" data-chapter="wondered" class="py-24 sm:py-32 px-6 bg-[#FAF8F6] hairline-top reveal-section">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-14">
+          <span class="text-xs uppercase tracking-[0.3em] text-[#A4162A] block mb-3">Chapter V</span>
+          <h2 id="ch5-title" class="font-editorial text-3xl sm:text-5xl text-[#292323] font-normal">If You Ever Wondered.</h2>
+          <p class="font-literary italic text-lg sm:text-xl text-[#99918F] mt-3">Things I hope you never have to guess about.</p>
+        </div>
+
+        <article class="bg-white hairline-border p-8 sm:p-14 shadow-xs">
+          <div id="ch5-body" class="space-y-6 text-base sm:text-[17px] leading-[1.95] text-[#292323]"></div>
+
+          <blockquote class="my-10 p-6 sm:p-8 bg-[#FAF8F6] border-l-2 border-[#A4162A]">
+            <p class="font-literary italic text-xl sm:text-2xl text-[#751B2B] leading-relaxed">
+              “I don't need every conversation to become something meaningful. Sometimes I just want to send you something stupid, see your reaction, and know that somewhere in your day, I managed to make you smile.”
+            </p>
+          </blockquote>
+
+          <div id="ch5-closing" class="space-y-6 text-base sm:text-[17px] leading-[1.95] text-[#292323]"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 7: CHAPTER SIX — LETTERS FOR WHENEVER (ENVELOPES)           -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="letters-whenever" data-chapter="letters-whenever" class="py-24 sm:py-32 px-6 bg-white hairline-top reveal-section">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs uppercase tracking-[0.3em] text-[#A4162A] block mb-3">Chapter VI</span>
+          <h2 id="ch6-title" class="font-editorial text-3xl sm:text-5xl text-[#292323] font-normal">Letters for Whenever.</h2>
+          <p class="font-literary italic text-lg sm:text-xl text-[#99918F] mt-4">
+            Ten sealed envelopes kept in reserve. Open one, open all of them, or save them for an ordinary Tuesday months from now.
+          </p>
+        </div>
+
+        <div id="envelopes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 8: CHAPTER SEVEN — YOU EXIST IN THE SMALLEST THINGS         -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="smallest-things" data-chapter="smallest-things" class="py-24 sm:py-32 px-6 bg-[#FAF8F6] hairline-top reveal-section">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs uppercase tracking-[0.3em] text-[#A4162A] block mb-3">Chapter VII</span>
+          <h2 id="ch7-title" class="font-editorial text-3xl sm:text-5xl text-[#292323] font-normal">You Exist in the Smallest Things.</h2>
+          <p class="font-literary italic text-lg sm:text-xl text-[#99918F] mt-4">
+            An index of stray reminders, quiet habits, and unannounced thoughts.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="memory-categories" class="flex flex-wrap justify-center gap-2.5 mb-12"></div>
+
+        <!-- Filtered Entries Grid -->
+        <div id="memory-entries-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 9: CHAPTER EIGHT — THINGS WE COULD HAVE DONE                -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="what-ifs" data-chapter="what-ifs" class="py-24 sm:py-32 px-6 bg-white hairline-top reveal-section">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs uppercase tracking-[0.3em] text-[#A4162A] block mb-3">Chapter VIII</span>
+          <h2 id="ch8-title" class="font-editorial text-3xl sm:text-5xl text-[#292323] font-normal">Things We Could Have Done.</h2>
+          <p class="font-literary italic text-lg sm:text-xl text-[#99918F] mt-4">
+            Not promises or expectations—just soft, ordinary daydreams of how our world might have looked beyond a screen.
+          </p>
+        </div>
+
+        <div id="what-ifs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 10: CHAPTER NINE — THE INTERACTIVE ROSE GARDEN              -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="rose-garden" data-chapter="rose-garden" class="py-24 sm:py-32 px-6 bg-[#FAF8F6] hairline-top reveal-section">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs uppercase tracking-[0.3em] text-[#A4162A] block mb-3">Chapter IX</span>
+          <h2 id="ch9-title" class="font-editorial text-3xl sm:text-5xl text-[#292323] font-normal">The Rose Garden.</h2>
+          <p class="font-literary italic text-lg sm:text-xl text-[#99918F] mt-4">
+            Seven roses planted across the chapters of our story. Tap any bloom to read the note tucked beneath its petals.
+          </p>
+          <div class="mt-6">
+            <button id="bloom-all-btn" onclick="bloomAllRoses()" class="text-xs uppercase tracking-[0.22em] text-[#A4162A] underline underline-offset-4 hover:text-[#751B2B] font-literary font-semibold">
+              View Full Garden in Bloom
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Garden Bed -->
+        <div class="bg-white hairline-border p-8 sm:p-12 shadow-xs">
+          <div id="roses-container" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-6 items-end justify-items-center py-6"></div>
+
+          <!-- Active Rose Note Display -->
+          <div id="rose-note-box" class="mt-10 pt-8 hairline-top text-center max-w-xl mx-auto min-h-[120px] flex flex-col justify-center">
+            <p class="text-xs uppercase tracking-[0.25em] text-[#A4162A] mb-2" id="rose-note-label">Select a Rose Above</p>
+            <p class="font-literary italic text-xl text-[#292323] leading-relaxed" id="rose-note-text">
+              Every rose in this garden holds a quiet thought from a different season of knowing you.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 11: THE FINAL CHAPTER                                       -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="final-chapter" data-chapter="final-chapter" class="py-28 sm:py-36 px-6 bg-white hairline-top reveal-section">
+      <div class="max-w-3xl mx-auto text-center">
+        <!-- Large Animated Botanical Red Rose -->
+        <div class="w-32 h-36 sm:w-40 sm:h-44 mx-auto mb-10 rose-sway">
+          <svg viewBox="0 0 140 170" class="w-full h-full overflow-visible" aria-hidden="true">
+            <path d="M70 76 C68 108, 72 138, 68 164" stroke="#751B2B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M70 112 C52 104, 38 112, 34 123 C48 126, 62 120, 70 112 Z" fill="#A4162A" opacity="0.1" stroke="#A4162A" stroke-width="1.3"/>
+            <path d="M70 130 C88 122, 102 130, 106 141 C92 144, 78 138, 70 130 Z" fill="#A4162A" opacity="0.1" stroke="#A4162A" stroke-width="1.3"/>
+            <g class="rose-bloom">
+              <path d="M70 20 C48 20, 36 38, 44 58 C51 74, 89 74, 96 58 C104 38, 92 20, 70 20 Z" fill="#A4162A" opacity="0.16" stroke="#A4162A" stroke-width="1.6"/>
+              <path d="M50 41 C55 26, 85 26, 90 41 C94 54, 81 65, 70 65 C59 65, 46 54, 50 41 Z" fill="#A4162A" opacity="0.28" stroke="#751B2B" stroke-width="1.4"/>
+              <path d="M57 40 C61 30, 79 30, 83 40 C85 49, 77 56, 70 56 C63 56, 55 49, 57 40 Z" fill="#A4162A" opacity="0.55" stroke="#A4162A" stroke-width="1.2"/>
+              <path d="M64 40 C66 35, 74 35, 76 40 C77 45, 73 49, 70 49 C67 49, 63 45, 64 40 Z" fill="#751B2B"/>
+            </g>
+          </svg>
+        </div>
+
+        <span class="text-xs uppercase tracking-[0.3em] text-[#A4162A] block mb-3">The Final Chapter</span>
+        <h2 id="final-title" class="font-editorial text-3xl sm:text-5xl text-[#292323] font-normal italic mb-12">Perhaps We Don't Have to Become Strangers.</h2>
+
+        <div id="final-letter-body" class="text-left space-y-6 text-base sm:text-[18px] leading-[2] text-[#292323] max-w-2xl mx-auto"></div>
+
+        <!-- Final Closing Signature -->
+        <div class="mt-16 pt-10 hairline-top max-w-md mx-auto">
+          <p class="font-literary italic text-lg text-[#292323]">With all the affection I never quite knew where to put,</p>
+          <p class="font-script text-5xl text-[#A4162A] mt-3">Tobby Ash.</p>
+          <div class="w-12 h-[1px] bg-[#A4162A]/40 mx-auto mt-8"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- EDITORIAL COLOPHON & DISCREET HIDDEN HEART + CURATOR LINK             -->
+  <!-- ===================================================================== -->
+  <footer class="py-12 px-6 bg-[#FAF8F6] hairline-top text-center relative z-10">
+    <div class="max-w-3xl mx-auto flex flex-col items-center gap-3">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-[#99918F]">
+        SOMEWHERE BETWEEN US. &bull; Dedicated to Ivy
+      </p>
+
+      <!-- Hidden Secret Heart Trigger -->
+      <button onclick="openSecretModal()" title="A quiet postscript" aria-label="Hidden secret note" class="group p-2 text-[#C77C85]/60 hover:text-[#A4162A] transition-all duration-500 transform hover:scale-125">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </button>
+
+      <!-- Discreet Admin Link -->
+      <button onclick="openCuratorGate()" class="text-[10px] tracking-[0.2em] uppercase text-[#99918F]/60 hover:text-[#A4162A] transition-colors mt-2">
+        Archive Curator
+      </button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ENVELOPE LETTER READER                                       -->
+  <!-- ===================================================================== -->
+  <div id="envelope-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div onclick="closeEnvelopeModal()" class="absolute inset-0 bg-[#292323]/45 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-2xl bg-[#FAF8F6] hairline-border shadow-2xl p-8 sm:p-12 max-h-[88vh] overflow-y-auto z-10">
+      <div class="flex items-start justify-between gap-4 pb-6 hairline-bottom">
+        <div>
+          <span id="modal-env-number" class="text-[11px] uppercase tracking-[0.28em] text-[#A4162A]">Envelope</span>
+          <h3 id="modal-env-title" class="font-editorial text-2xl sm:text-3xl text-[#292323] mt-1">Open when...</h3>
+        </div>
+        <button onclick="closeEnvelopeModal()" aria-label="Close letter" class="w-9 h-9 rounded-full hairline-border flex items-center justify-center text-[#292323] hover:bg-[#A4162A] hover:text-white transition-colors shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div id="modal-env-body" class="py-8 space-y-5 text-base sm:text-[17px] leading-[1.9] text-[#292323]"></div>
+
+      <div class="pt-6 hairline-top flex items-center justify-between">
+        <div>
+          <p class="font-literary italic text-base text-[#99918F]">Always in your corner,</p>
+          <p class="font-script text-3xl text-[#A4162A]">Tobby Ash</p>
+        </div>
+        <button onclick="closeEnvelopeModal()" class="px-5 py-2 text-xs uppercase tracking-[0.22em] border border-[#A4162A]/40 text-[#A4162A] hover:bg-[#A4162A] hover:text-white transition-colors">
+          Fold Letter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: HIDDEN SECRET LETTER                                         -->
+  <!-- ===================================================================== -->
+  <div id="secret-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div onclick="closeSecretModal()" class="absolute inset-0 bg-[#292323]/50 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-xl bg-white hairline-border shadow-2xl p-8 sm:p-12 max-h-[88vh] overflow-y-auto z-10">
+      <div class="text-center pb-6 hairline-bottom">
+        <span class="text-[#A4162A] text-lg block mb-2">♥</span>
+        <p class="text-[11px] uppercase tracking-[0.3em] text-[#99918F]">Hidden Postscript</p>
+        <h3 id="secret-title" class="font-editorial italic text-2xl sm:text-3xl text-[#A4162A] mt-2">Something I Didn't Put in the Main Chapters.</h3>
+      </div>
+
+      <div id="secret-body" class="py-8 space-y-5 text-base leading-[1.9] text-[#292323]"></div>
+
+      <div class="pt-6 hairline-top flex items-center justify-between">
+        <p class="font-script text-3xl text-[#A4162A]">Tobby</p>
+        <button onclick="closeSecretModal()" class="px-5 py-2 text-xs uppercase tracking-[0.22em] border border-[#A4162A] text-[#A4162A] hover:bg-[#A4162A] hover:text-white transition-colors">
+          Keep Secret
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: PRIVATE CURATOR AUTHENTICATION & STUDIO (TOBBY ASH ONLY)     -->
+  <!-- ===================================================================== -->
+  <div id="curator-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#292323]/60 backdrop-blur-xs">
+    <!-- Passcode Login Screen -->
+    <div id="curator-login-box" class="w-full max-w-md bg-white hairline-border p-8 sm:p-10 shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#A4162A]">Private Curator Access</span>
+        <button onclick="closeCuratorModal()" class="text-[#99918F] hover:text-[#292323]">✕</button>
+      </div>
+      <h3 class="font-editorial text-2xl text-[#292323] mb-2">Archive Studio</h3>
+      <p class="text-sm text-[#99918F] mb-6">Reserved exclusively for Tobby Ash to edit letters, memories, and chapters.</p>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-[0.2em] text-[#292323] mb-2">Curator Passcode</label>
+          <input id="curator-pass-input" type="password" placeholder="Enter passcode" class="w-full px-4 py-3 border border-[#A4162A]/30 focus:border-[#A4162A] focus:outline-none text-sm" onkeydown="if(event.key==='Enter') verifyCuratorPass()"/>
+          <p class="text-[11px] text-[#99918F] mt-2">Default curator passcode: <code class="text-[#A4162A]">tobby2026</code></p>
+        </div>
+        <p id="curator-login-error" class="text-xs text-[#A4162A] hidden">Incorrect passcode. Please try again.</p>
+        <button onclick="verifyCuratorPass()" class="w-full py-3 bg-[#A4162A] text-white text-xs uppercase tracking-[0.25em] hover:bg-[#751B2B] transition-colors">
+          Unlock Studio
+        </button>
+      </div>
+    </div>
+
+    <!-- Full Admin Studio Dashboard -->
+    <div id="curator-studio-box" class="hidden w-full max-w-5xl bg-[#FAF8F6] hairline-border shadow-2xl h-[90vh] flex flex-col overflow-hidden">
+      <!-- Studio Header -->
+      <div class="bg-white px-6 py-4 hairline-bottom flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-[#A4162A] block">Private Editorial Studio</span>
+          <h3 class="font-editorial text-xl text-[#292323]">Somewhere Between Us: Content Manager</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="save-toast" class="text-xs text-[#A4162A] italic hidden">Saved & Published</span>
+          <button onclick="saveCuratorChanges()" class="px-4 py-2 bg-[#A4162A] text-white text-xs uppercase tracking-[0.2em] hover:bg-[#751B2B] transition-colors">
+            Save & Publish
+          </button>
+          <button onclick="closeCuratorModal()" class="px-4 py-2 border border-[#292323]/20 text-xs uppercase tracking-[0.2em] hover:bg-white">
+            Preview Site
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Body -->
+      <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+        <!-- Studio Sidebar Tabs -->
+        <div class="w-full md:w-60 bg-white border-b md:border-b-0 md:border-r border-[#A4162A]/15 p-4 flex md:flex-col gap-1.5 overflow-x-auto shrink-0">
+          <button onclick="switchAdminTab('letters')" class="admin-tab-btn text-left px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] bg-[#A4162A] text-white" data-tab="letters">Main Letters</button>
+          <button onclick="switchAdminTab('cards')" class="admin-tab-btn text-left px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] text-[#292323] hover:bg-[#FAF8F6]" data-tab="cards">Little Things Cards</button>
+          <button onclick="switchAdminTab('envelopes')" class="admin-tab-btn text-left px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] text-[#292323] hover:bg-[#FAF8F6]" data-tab="envelopes">10 Envelopes</button>
+          <button onclick="switchAdminTab('memories')" class="admin-tab-btn text-left px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] text-[#292323] hover:bg-[#FAF8F6]" data-tab="memories">Smallest Things</button>
+          <button onclick="switchAdminTab('garden')" class="admin-tab-btn text-left px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] text-[#292323] hover:bg-[#FAF8F6]" data-tab="garden">Rose Garden & Secret</button>
+          <button onclick="switchAdminTab('settings')" class="admin-tab-btn text-left px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] text-[#292323] hover:bg-[#FAF8F6]" data-tab="settings">Security & Backup</button>
+        </div>
+
+        <!-- Studio Editor Workspace -->
+        <div id="admin-workspace" class="flex-1 p-6 sm:p-8 overflow-y-auto space-y-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE ENGINE                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'somewhere_between_us_archive_v1';
+    const PASSCODE_KEY = 'somewhere_between_us_curator_pass';
+    const VISITED_KEY = 'somewhere_between_us_visited_chapters';
+
+    const DEFAULT_ARCHIVE_DATA = {
+      prologueTitle: "Before You Read Anything Else.",
+      prologueParagraphs: [
+        "If you are reading this, then you found your way into a quiet corner of the internet I built purely with you in mind. There are no timers here, no questions waiting for your answers, and no hidden expectations tucked between the lines. You do not owe me a response, an explanation, or a decision after closing this tab.",
+        "I keep thinking about how unremarkable the beginning actually was. We met through a group chat circle. Just two usernames among other voices, trading casual remarks without any blueprint for what would follow. Yet somehow, talking to you never required effort. Conversation simply moved. You understood the rhythm of my humor before I had to explain it, and before either of us planned for it, an ordinary online acquaintance became the person I looked forward to hearing from most.",
+        "Over roughly two years, we have lived through several versions of us. We have known the warmth of effortless closeness, the quiet ache of distance, the pauses where things went unsaid, and the unmistakable relief of finding our way back into conversation again. Loving someone across seasons like that teaches you that affection is rarely a straight line.",
+        "Even with everything that has shifted between us, the truth remains uncomplicated: I still love you, Ivy. Not in a way that asks you to carry the weight of my feelings, and not in a way that tries to pull you backward. I built this archive simply because what we shared mattered too much to leave scattered in old chat logs and half-remembered nights. Wherever life takes us next, I hope we never become complete strangers."
+      ],
+      chapter1Title: "Funny How a Circle Brought Me to You.",
+      chapter1Narrative: [
+        "Looking back, there was nothing cinematic about how we crossed paths. A shared group chat circle is hardly the setting of a classic novel. It is mostly chaotic jokes, half-finished threads, and people talking over one another at odd hours. And yet, out of all that noise, your voice stood out immediately.",
+        "What struck me first wasn't a single dramatic moment. It was the complete absence of friction. With most people, early conversations feel like polite interviews where you carefully measure what to say next. With you, the pauses felt comfortable, the jokes landed effortlessly, and our personalities seemed to balance each other without trying.",
+        "Neither of us went into that circle expecting to find someone who would stay in our thoughts for years. It started as simple banter, then drifted into private messages, and quietly became a daily habit neither of us wanted to break."
+      ],
+      timeline: [
+        {
+          phase: "I. The Shared Circle",
+          title: "Two Voices in a Crowded Chat",
+          text: "It began in the middle of group banter, with small replies, shared reactions, and noticing how quickly we caught onto each other's wavelength."
+        },
+        {
+          phase: "II. Effortless Momentum",
+          title: "When Talking Stopped Feeling Like Small Talk",
+          text: "Conversations stopped needing an excuse. We could jump from absurd jokes to honest thoughts in the span of three messages."
+        },
+        {
+          phase: "III. Quiet Recognition",
+          title: "Realizing You Had Become My Favorite Part of the Day",
+          text: "Somewhere along the way, seeing your name pop up on my screen shifted from a nice surprise to the highlight of my routine."
+        },
+        {
+          phase: "IV. Seasons of Closeness & Distance",
+          title: "Nearly Two Years of Evolving Together",
+          text: "Through closeness, space, separation, and reconnection, the core familiarity between us never truly disappeared."
+        }
+      ],
+      littleThings: [
+        {
+          tag: "01 &bull; Stray Felines",
+          prompt: "Random Cat Videos at Odd Hours",
+          confession: "I don't think you realize how much I love those random videos. Especially the cat ones. It's such a small thing, but somehow it became one of my favorite parts of having you around."
+        },
+        {
+          tag: "02 &bull; Zero Overthinking",
+          prompt: "The Comfort of Saying Anything",
+          confession: "With you, I never had to draft a message three times or wonder if a thought sounded too random. Being able to drop a half-baked sentence and watch you instantly get it is rarer than you know."
+        },
+        {
+          tag: "03 &bull; Unexpected Pings",
+          prompt: "A Notification Out of Nowhere",
+          confession: "An ordinary, slightly dull afternoon could completely turn around just because you decided to send a three-second clip or a single chaotic sentence with zero context."
+        },
+        {
+          tag: "04 &bull; Shared Humor",
+          prompt: "Laughing at Things Nobody Else Found Funny",
+          confession: "We have a very specific brand of nonsense that only makes sense between the two of us. Half the time I wasn't even laughing at the meme. I was laughing because I already knew your exact reaction."
+        },
+        {
+          tag: "05 &bull; Digital Telepathy",
+          prompt: "Sending the Exact Same Thought",
+          confession: "Those moments when we brought up the same topic at the exact same minute always made me smile. It felt like proof that our minds were quietly tuned to the same frequency."
+        },
+        {
+          tag: "06 &bull; Gentle Check-Ins",
+          prompt: "Simple 'How Was Your Day?' Messages",
+          confession: "Even when neither of us had big news to share, knowing you wanted to hear about the mundane details of my day made ordinary life feel warmer."
+        },
+        {
+          tag: "07 &bull; Late-Night Tangents",
+          prompt: "Conversations That Refused to End",
+          confession: "We could start talking about something completely trivial and somehow end up two hours later debating life, habits, and hypothetical scenarios neither of us would ever encounter."
+        },
+        {
+          tag: "08 &bull; Unfiltered Reactions",
+          prompt: "Your One-Word Replies",
+          confession: "Even the shortest reply from you carried a whole tone of voice I could hear clearly in my head. Somehow a single word from you held more personality than a paragraph from anyone else."
+        }
+      ],
+      digitalDates: {
+        plato: {
+          title: "The Plato Archive",
+          subtitle: "Tabletop games, playful competitiveness, and staying in a lobby long after the match ended.",
+          story: [
+            "There is something uniquely disarming about playing simple games together while talking about everything and nothing. On Plato, the board was really just an excuse to linger in the same space.",
+            "Whether we were taking a match far too seriously or completely ignoring the rules because a side conversation got interesting, those sessions carried a warmth that felt effortless. You didn't need dress-up plans or reservations to make an evening feel memorable. Just a game screen and your company."
+          ],
+          cards: [
+            { label: "Lobby Banter", text: "Half the fun happened before the first move was even made, trading teasing remarks while waiting for the round to start." },
+            { label: "Playful Rivalry", text: "Pretending to be fiercely competitive while secretly enjoying every second of watching you plot your next turn." },
+            { label: "Lingering After Midnight", text: "Saying 'just one more round' purely because neither of us was quite ready to say goodnight yet." }
+          ]
+        },
+        roblox: {
+          title: "The Roblox Archive",
+          subtitle: "Wandering through pixelated worlds where the scenery mattered far less than who was walking beside me.",
+          story: [
+            "Spending time together in Roblox always felt like stepping into a pocket universe built just for two people to mess around without pressure. We could explore strange maps, get stuck in ridiculous obstacles, or simply stand in one spot talking.",
+            "Looking back, what stays with me isn't the games themselves. It is the ease of being together in real time, laughing at clumsy avatar movements, and realizing how natural it felt simply to exist alongside you, even through a screen."
+          ],
+          cards: [
+            { label: "Zero-Agenda Hangouts", text: "No objective, no timer. Just wandering around digital spaces because being in the same server felt like hanging out in person." },
+            { label: "Chaotic Detours", text: "Getting completely sidetracked from whatever we were supposed to do and turning every small mishap into an inside joke." },
+            { label: "Quiet Companionship", text: "Even in moments when we weren't typing much, simply having our avatars side by side carried a comforting sense of presence." }
+          ]
+        }
+      },
+      regrets: [
+        { num: "01", title: "Times When Communication Could Have Been Better", text: "There were moments when saying what I actually felt plainly and calmly would have spared us both unnecessary guessing." },
+        { num: "02", title: "Moments When Thoughts Became Louder Than Words", text: "Sometimes I let overthinking fill in blanks that a simple, honest conversation could have cleared up in minutes." },
+        { num: "03", title: "Times When Patience Could Have Made a Difference", text: "In moments of tension, slowing down and giving each other room to breathe would have mattered more than trying to solve everything at once." },
+        { num: "04", title: "Things That Deserved More Appreciation", text: "Looking back, I wish I had paused more often to tell you out loud how deeply I valued your presence while we were right in the middle of it." },
+        { num: "05", title: "Feelings That Were Never Properly Expressed", text: "Too often, genuine affection stayed locked inside my head instead of reaching you in words gentle enough to be heard." },
+        { num: "06", title: "Moments When Silence Created Distance", text: "We both know how quiet spaces can grow heavier than intended when neither person knows how to bridge them first." },
+        { num: "07", title: "Things That Could Have Been Handled More Gently", text: "When emotions ran high or things felt uncertain, tenderness should always have come before pride or defensiveness." },
+        { num: "08", title: "Opportunities to Reassure Each Other", text: "There were times when a small reminder, 'I'm still here, and you still matter to me,' would have meant everything." },
+        { num: "09", title: "The Difficulty of an On-and-Off Rhythm", text: "Navigating closeness, separation, and reconnection is never simple, and I wish we had always known how to protect what was fragile between us." },
+        { num: "10", title: "Realizing Some Moments Cannot Be Repeated", text: "You only understand later that certain ordinary nights were irreplaceable, and all you can do is carry their lessons forward with grace." }
+      ],
+      chapter5Title: "If You Ever Wondered.",
+      chapter5Opening: [
+        "Because life moves forward and conversations naturally change shape, it is easy for unspoken questions to linger in the background. If you have ever wondered where you stand in my thoughts, I want to leave zero ambiguity here.",
+        "You still matter to me, Ivy. And yes, I still love you. Not in a way that demands space you aren't ready to give, and not in a way that reduces you to a chapter of my past. I value you first and foremost as the person you are: your mind, your humor, your kindness, and the quiet warmth you bring into the lives around you.",
+        "I still remember the smallest details of our conversations. Receiving a random message from you still brightens my day more than I usually let on, and I genuinely miss the effortless rhythm we used to have when talking felt like breathing."
+      ],
+      chapter5Closing: [
+        "You never have to feel obligated to stay, perform, or carry responsibility for my heart. I don't need every interaction between us to carry a heavy romantic label or turn into a deep conversation about 'us.'",
+        "More than anything, I just hope we can remain comfortable with each other. Two people who genuinely care, who can still laugh over something ridiculous, and who never feel like strangers."
+      ],
+      envelopes: [
+        {
+          id: "env-1",
+          label: "01",
+          title: "Open when you miss me.",
+          body: [
+            "If you opened this one, take a slow breath first. Whatever distance or silence sits between us right now, you are never far from my thoughts.",
+            "Missing someone you genuinely cared about isn't a weakness. It just means the moments you shared were real. Know that somewhere on the other side of the screen, I still carry our best memories with warmth, and I am always glad we crossed paths."
+          ]
+        },
+        {
+          id: "env-2",
+          label: "02",
+          title: "Open when you're having a bad day.",
+          body: [
+            "I'm sorry today has been heavy on you. You have a habit of carrying things quietly even when you're exhausted, so let this letter be a small reminder that you don't have to be strong every single second.",
+            "Drink some water, step away from whatever is draining your energy for ten minutes, and remember that a rough day doesn't erase how capable and wonderful you are. Tomorrow gets a fresh page."
+          ]
+        },
+        {
+          id: "env-3",
+          label: "03",
+          title: "Open when you can't sleep.",
+          body: [
+            "It's late, your mind is probably replaying ten different things at once, and sleep is refusing to cooperate. Put your phone down after reading this and let your shoulders drop.",
+            "Nothing needs to be solved tonight. Imagine we're just sitting in a quiet game lobby with no timer running. No pressure to talk, just calm company until your eyes finally get heavy. Rest well, Ivy."
+          ]
+        },
+        {
+          id: "env-4",
+          label: "04",
+          title: "Open when you feel unloved.",
+          body: [
+            "If your mind is ever convincing you that you are hard to love or easily forgotten, please let me contradict that immediately.",
+            "You left a mark on my life simply by being yourself. Someone out here built an entire quiet archive just to honor the way you laugh, the way you talk, and the person you are. You are deeply worth cherishing."
+          ]
+        },
+        {
+          id: "env-5",
+          label: "05",
+          title: "Open when you need reassurance.",
+          body: [
+            "There is no anger here, no resentment, and no hidden scorekeeping. Whatever season we are in, my wish for you has never changed: I want you happy, safe, and at peace.",
+            "You never have to walk on eggshells around me or wonder if I secretly hold anything against you. My door is always peaceful."
+          ]
+        },
+        {
+          id: "env-6",
+          label: "06",
+          title: "Open when you randomly think about us.",
+          body: [
+            "Funny how a random hour of the day can pull an old memory right back to the surface. When that happens to me, I usually catch myself smiling before I even realize it.",
+            "We had something genuine, Ivy. Imperfect, human, and memorable. It's okay to look back at it fondly without needing to figure out what it all means."
+          ]
+        },
+        {
+          id: "env-7",
+          label: "07",
+          title: "Open when you see a cat that reminds you of me.",
+          body: [
+            "First of all: I accept this as a high compliment, especially if the cat was doing something mildly chaotic or staring blankly at a wall.",
+            "Second of all: if you ever feel like sending that video my way, please know it will immediately make my entire week. Some traditions are worth keeping."
+          ]
+        },
+        {
+          id: "env-8",
+          label: "08",
+          title: "Open when you want to know whether I still care.",
+          body: [
+            "The short answer is yes. The longer answer is that caring about you isn't something I switch on and off depending on how often we talk.",
+            "Even from a quiet distance, I still root for your happiness, still smile when you cross my mind, and still care more than words usually manage to capture."
+          ]
+        },
+        {
+          id: "env-9",
+          label: "09",
+          title: "Open when you feel like everything is too much.",
+          body: [
+            "When everything feels loud and overwhelming, shrink your world down to just the next five minutes. You don't have to carry the whole month on your shoulders today.",
+            "Be gentle with yourself the way you are so naturally gentle with others. You are doing better than you think."
+          ]
+        },
+        {
+          id: "env-10",
+          label: "10",
+          title: "Open when you just want to smile.",
+          body: [
+            "Consider this your official reminder that somewhere out there, I am still amused by our shared sense of humor and still grateful that a random group chat circle had the good sense to introduce us.",
+            "Go watch something ridiculous, eat your favorite snack, and let yourself have a genuinely good day."
+          ]
+        }
+      ],
+      smallestCategories: [
+        "Things That Remind Me of You",
+        "Things I Remember About You",
+        "Little Habits I Miss",
+        "Things I Associate With Us",
+        "Random Thoughts About You",
+        "Things I Never Told You"
+      ],
+      smallestEntries: [
+        { category: "Things That Remind Me of You", title: "Absurd Cat Videos at Midnight", text: "Every single time a cat does something inexplicably dramatic on my feed, my first reflex is still to hit share to your name." },
+        { category: "Things That Remind Me of You", title: "Quiet Evening Rain", text: "The kind of calm, unhurried weather that makes staying indoors and talking for hours feel like the best plan in the world." },
+        { category: "Things That Remind Me of You", title: "Dry, Effortless Wit", text: "Whenever someone delivers a deadpan joke without trying too hard, it immediately reminds me of your timing." },
+        { category: "Things I Remember About You", title: "How Quickly You Pick Up on Tone", text: "You always noticed the subtle shift behind a sentence even when someone tried to sound casual." },
+        { category: "Things I Remember About You", title: "Your Sincerity When Something Matters", text: "Beneath all the humor and playfulness, you care deeply and genuinely when someone needs warmth." },
+        { category: "Things I Remember About You", title: "The Way You Make Space Feel Easy", text: "Talking with you never felt like a performance. You have a rare gift for making people feel completely at ease." },
+        { category: "Little Habits I Miss", title: "Random Context-Free Messages", text: "Opening a chat to a single stray thought or meme that picked up a conversation as if no time had passed at all." },
+        { category: "Little Habits I Miss", title: "Saying 'One More Round'", text: "Dragging out a digital hangout simply because neither of us wanted to be the first to close the app." },
+        { category: "Little Habits I Miss", title: "Trading Day-to-Day Updates", text: "Hearing about the tiny, unremarkable moments of your day that somehow felt worth knowing." },
+        { category: "Things I Associate With Us", title: "Board Games & Pixel Worlds", text: "Plato lobbies, Roblox detours, and turning simple screens into places that felt genuinely warm." },
+        { category: "Things I Associate With Us", title: "A Shared Group Circle", text: "How two people out of a crowd quietly built their own private language." },
+        { category: "Things I Associate With Us", title: "Deep Crimson & Quiet Nights", text: "The feeling of a long, unhurried letter written when the rest of the world has gone to sleep." },
+        { category: "Random Thoughts About You", title: "I Hope You're Eating Well", text: "Simple, unglamorous thoughts that cross my mind on ordinary afternoons, hoping you're taking care of yourself." },
+        { category: "Random Thoughts About You", title: "Wondering What Made You Laugh Today", text: "Sometimes I catch myself hoping something genuinely funny happened in your day." },
+        { category: "Things I Never Told You", title: "How Safe Our Conversations Felt", text: "In a noisy world, talking to you felt like stepping into a room where I didn't have to guard every word." },
+        { category: "Things I Never Told You", title: "You Changed How I Value Connection", text: "Knowing you taught me that real intimacy lives in consistency, humor, and small kindnesses, not grand speeches." }
+      ],
+      whatIfs: [
+        {
+          icon: "coffee",
+          title: "Going on an Actual Date",
+          text: "No screens, no typing indicators. Just sitting across from each other at a quiet corner table, finally hearing your laugh in the same room."
+        },
+        {
+          icon: "walk",
+          title: "Walking Around Nowhere in Particular",
+          text: "Strolling down a calm street in the late afternoon with zero schedule, getting distracted by random shop windows and talking the way we always do."
+        },
+        {
+          icon: "food",
+          title: "Getting Food & Sharing Plates",
+          text: "Debating what to order for ten minutes, trading bites, and turning a simple meal into a two-hour conversation."
+        },
+        {
+          icon: "cinema",
+          title: "Watching Movies Together",
+          text: "Whispering unnecessary commentary during slow scenes and debating the ending all the way home."
+        },
+        {
+          icon: "afternoon",
+          title: "Spending an Ordinary Afternoon",
+          text: "Not a holiday or a special occasion. Just a lazy weekend afternoon where having nowhere else to be feels like luxury."
+        },
+        {
+          icon: "silence",
+          title: "Sharing Comfortable Silence",
+          text: "Sitting side by side without needing to fill every second with words, knowing our presence alone is enough."
+        }
+      ],
+      roses: [
+        { id: "prologue", label: "The Beginning", note: "For the quiet miracle of a shared circle leading two strangers into an effortless, unforgettable bond." },
+        { id: "little-things", label: "The Little Things", note: "For every stray cat video, random ping, and joke that turned ordinary days into my favorite memories." },
+        { id: "digital-dates", label: "Our Dates", note: "For Plato rounds and Roblox walks, proving that where we were never mattered nearly as much as who I was with." },
+        { id: "regrets", label: "The Regrets", note: "For honesty without blame: wishing I had always met our fragile moments with patience and gentler words." },
+        { id: "wondered", label: "The Confessions", note: "Because you deserve to know without guessing: you still matter, and I still love you softly and without demands." },
+        { id: "letters-whenever", label: "The Letters", note: "Ten envelopes kept waiting in case a rainy night or a heavy afternoon ever calls for a familiar voice." },
+        { id: "what-ifs", label: "The What-Ifs", note: "For all the quiet walks, shared meals, and ordinary afternoons I still smile imagining." }
+      ],
+      secretTitle: "Something I Didn't Put in the Main Chapters.",
+      secretParagraphs: [
+        "You found the small heart tucked in the margin, which feels fitting because you have always had a way of noticing the quiet details other people scroll right past.",
+        "If I am being completely unguarded for one extra minute: building this space wasn't sad for me. Mostly, it felt like tending to a garden I am genuinely grateful ever grew in the first place. Even when things between us were complicated, knowing you has been one of the truest privileges of my life.",
+        "No matter where you go, who you become, or how much time passes, there will always be a quiet, uncomplicated kindness waiting for you wherever my name is."
+      ],
+      finalTitle: "Perhaps We Don't Have to Become Strangers.",
+      finalParagraphs: [
+        "We have reached the last page of this little archive, and I want to leave it the same way I began it. Without pressure, without conditions, and with complete honesty.",
+        "I still love you, Ivy. I cherish every piece of our history: the effortless nights, the ridiculous videos, the digital worlds we wandered through, and even the quieter, more complicated chapters that taught me how much you meant to me. Loving you has never felt like a mistake, even when we didn't always know how to hold onto each other.",
+        "I don't know what happens after this page. I don't know what we'll call each other a year from now, or whether we'll still share random videos and laugh about the same stupid things.",
+        "But I hope there's still room for us to exist in each other's lives.",
+        "Not necessarily the way we used to. Not necessarily with a name or a promise attached to it.",
+        "Just... don't become a stranger, okay?",
+        "And if someday you happen to see a particularly ridiculous cat video, I hope you'll still think of sending it to me."
+      ]
+    };
+
+    let archiveData = loadArchiveData();
+    let activeDigitalTab = 'plato';
+    let activeMemoryCategory = 'All';
+    let gardenFullBloom = false;
+    let visitedChapters = new Set(JSON.parse(localStorage.getItem(VISITED_KEY) || '["prologue"]'));
+
+    function loadArchiveData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { ...DEFAULT_ARCHIVE_DATA, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('Could not load saved archive data, using defaults.', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_ARCHIVE_DATA));
+    }
+
+    function saveArchiveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(archiveData));
+      } catch (e) {
+        console.warn('Storage error:', e);
+      }
+    }
+
+    // =========================================================================
+    // RENDERING ENGINE
+    // =========================================================================
+    function renderAll() {
+      renderNavigationDrawer();
+      renderPrologue();
+      renderChapter1();
+      renderLittleThings();
+      renderDigitalDates();
+      renderRegrets();
+      renderChapter5();
+      renderEnvelopes();
+      renderSmallestThings();
+      renderWhatIfs();
+      renderRoseGarden();
+      renderSecret();
+      renderFinalChapter();
+    }
+
+    function renderNavigationDrawer() {
+      const chapters = [
+        { num: "01", label: "Before You Read Anything Else", id: "prologue" },
+        { num: "02", label: "The Beginning", id: "beginning" },
+        { num: "03", label: "The Little Things", id: "little-things" },
+        { num: "04", label: "Our Digital Dates", id: "digital-dates" },
+        { num: "05", label: "An Honest Collection of My Regrets", id: "regrets" },
+        { num: "06", label: "If You Ever Wondered", id: "wondered" },
+        { num: "07", label: "Letters for Whenever", id: "letters-whenever" },
+        { num: "08", label: "You Exist in the Smallest Things", id: "smallest-things" },
+        { num: "09", label: "Things We Could Have Done", id: "what-ifs" },
+        { num: "10", label: "The Rose Garden", id: "rose-garden" },
+        { num: "11", label: "The Final Chapter", id: "final-chapter" }
+      ];
+
+      const container = document.getElementById('drawer-links');
+      container.innerHTML = chapters.map(ch => `
+        <button onclick="jumpToSection('${ch.id}')" class="w-full text-left group flex items-baseline gap-4 py-2.5 px-3 rounded-sm hover:bg-white transition-colors">
+          <span class="font-literary italic text-sm text-[#A4162A] w-6">${ch.num}.</span>
+          <span class="font-editorial text-base text-[#292323] group-hover:text-[#A4162A] transition-colors">${ch.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderPrologue() {
+      document.getElementById('prologue-title').textContent = archiveData.prologueTitle;
+      const body = document.getElementById('prologue-body');
+      body.innerHTML = archiveData.prologueParagraphs.map((p, idx) => `
+        <p class="${idx === 0 ? 'editorial-dropcap' : ''}">${escapeHtml(p)}</p>
+      `).join('');
+    }
+
+    function renderChapter1() {
+      document.getElementById('ch1-title').textContent = archiveData.chapter1Title;
+      document.getElementById('ch1-narrative').innerHTML = archiveData.chapter1Narrative.map((p, idx) => `
+        <p class="${idx === 0 ? 'editorial-dropcap' : ''}">${escapeHtml(p)}</p>
+      `).join('');
+
+      document.getElementById('ch1-timeline').innerHTML = archiveData.timeline.map((item, idx) => `
+        <div class="relative pl-12 sm:pl-0 sm:flex items-center justify-between ${idx % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'}">
+          <div class="absolute left-4 sm:left-1/2 w-3 h-3 rounded-full bg-[#A4162A] border-4 border-[#FAF8F6] transform -translate-x-1/2 mt-1.5 sm:mt-0"></div>
+          <div class="sm:w-[45%] bg-white hairline-border p-6 shadow-2xs">
+            <span class="text-[11px] uppercase tracking-[0.25em] text-[#A4162A] block mb-1">${escapeHtml(item.phase)}</span>
+            <h3 class="font-editorial text-xl text-[#292323] mb-2">${escapeHtml(item.title)}</h3>
+            <p class="text-sm leading-relaxed text-[#292323]/85">${escapeHtml(item.text)}</p>
+          </div>
+          <div class="hidden sm:block sm:w-[45%]"></div>
+        </div>
+      `).join('');
+    }
+
+    function renderLittleThings() {
+      document.getElementById('little-things-grid').innerHTML = archiveData.littleThings.map((card, idx) => `
+        <div onclick="toggleMemoryCard(${idx})" class="memory-card cursor-pointer bg-[#FAF8F6] hairline-border p-7 sm:p-8 flex flex-col justify-between min-h-[210px] select-none">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] uppercase tracking-[0.24em] text-[#A4162A]">${card.tag}</span>
+              <span id="card-badge-${idx}" class="text-[11px] italic font-literary text-[#99918F]">Tap to open note</span>
+            </div>
+            <h3 class="font-editorial text-2xl text-[#292323]">${escapeHtml(card.prompt)}</h3>
+          </div>
+
+          <div id="card-confession-${idx}" class="hidden mt-5 pt-5 hairline-top">
+            <p class="font-literary italic text-lg text-[#751B2B] leading-relaxed">“${escapeHtml(card.confession)}”</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleMemoryCard(idx) {
+      const confessionEl = document.getElementById(`card-confession-${idx}`);
+      const badgeEl = document.getElementById(`card-badge-${idx}`);
+      const isHidden = confessionEl.classList.contains('hidden');
+      if (isHidden) {
+        confessionEl.classList.remove('hidden');
+        badgeEl.textContent = 'Opened';
+        badgeEl.classList.add('text-[#A4162A]');
+      } else {
+        confessionEl.classList.add('hidden');
+        badgeEl.textContent = 'Tap to open note';
+        badgeEl.classList.remove('text-[#A4162A]');
+      }
+    }
+
+    function switchDigitalArchive(tab) {
+      activeDigitalTab = tab;
+      const platoBtn = document.getElementById('tab-plato');
+      const robloxBtn = document.getElementById('tab-roblox');
+      if (tab === 'plato') {
+        platoBtn.className = "px-6 py-3 text-xs uppercase tracking-[0.24em] font-literary font-semibold transition-all bg-[#A4162A] text-white border border-[#A4162A]";
+        robloxBtn.className = "px-6 py-3 text-xs uppercase tracking-[0.24em] font-literary font-semibold transition-all bg-white text-[#292323] border border-[#A4162A]/30 hover:border-[#A4162A]";
+      } else {
+        robloxBtn.className = "px-6 py-3 text-xs uppercase tracking-[0.24em] font-literary font-semibold transition-all bg-[#A4162A] text-white border border-[#A4162A]";
+        platoBtn.className = "px-6 py-3 text-xs uppercase tracking-[0.24em] font-literary font-semibold transition-all bg-white text-[#292323] border border-[#A4162A]/30 hover:border-[#A4162A]";
+      }
+      renderDigitalDates();
+    }
+
+    function renderDigitalDates() {
+      const data = archiveData.digitalDates[activeDigitalTab];
+      const illustration = activeDigitalTab === 'plato'
+        ? `<svg viewBox="0 0 120 80" class="w-28 h-20 mx-auto mb-4 text-[#A4162A]" fill="none" stroke="currentColor" stroke-width="1.3">
+             <rect x="20" y="14" width="80" height="52" rx="6"/>
+             <line x1="60" y1="14" x2="60" y2="66" stroke-dasharray="3 3"/>
+             <circle cx="40" cy="40" r="8"/>
+             <path d="M74 34 L86 46 M86 34 L74 46"/>
+           </svg>`
+        : `<svg viewBox="0 0 120 80" class="w-28 h-20 mx-auto mb-4 text-[#A4162A]" fill="none" stroke="currentColor" stroke-width="1.3">
+             <rect x="36" y="18" width="24" height="24" rx="2" transform="rotate(-8 36 18)"/>
+             <rect x="64" y="28" width="22" height="22" rx="2" transform="rotate(10 64 28)"/>
+             <path d="M24 62 Q60 50 96 62" stroke-dasharray="3 3"/>
+           </svg>`;
+
+      document.getElementById('digital-archive-panel').innerHTML = `
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          ${illustration}
+          <h3 class="font-editorial text-2xl sm:text-3xl text-[#A4162A]">${escapeHtml(data.title)}</h3>
+          <p class="font-literary italic text-lg text-[#99918F] mt-2">${escapeHtml(data.subtitle)}</p>
+        </div>
+
+        <div class="max-w-2xl mx-auto space-y-5 text-base leading-[1.9] text-[#292323] mb-10">
+          ${data.story.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-8 hairline-top">
+          ${data.cards.map(c => `
+            <div class="bg-[#FAF8F6] hairline-border p-5">
+              <p class="text-[11px] uppercase tracking-[0.22em] text-[#A4162A] mb-2">${escapeHtml(c.label)}</p>
+              <p class="text-sm leading-relaxed text-[#292323]/90">${escapeHtml(c.text)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderRegrets() {
+      document.getElementById('regrets-list').innerHTML = archiveData.regrets.map(item => `
+        <div class="bg-[#FAF8F6] hairline-border p-6 sm:p-8 flex gap-5 items-start">
+          <span class="font-editorial italic text-2xl text-[#A4162A] shrink-0">${escapeHtml(item.num)}.</span>
+          <div>
+            <h3 class="font-editorial text-xl text-[#292323] mb-2">${escapeHtml(item.title)}</h3>
+            <p class="text-sm sm:text-[15px] leading-relaxed text-[#292323]/85">${escapeHtml(item.text)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderChapter5() {
+      document.getElementById('ch5-title').textContent = archiveData.chapter5Title;
+      document.getElementById('ch5-body').innerHTML = archiveData.chapter5Opening.map((p, idx) => `
+        <p class="${idx === 0 ? 'editorial-dropcap' : ''}">${escapeHtml(p)}</p>
+      `).join('');
+      document.getElementById('ch5-closing').innerHTML = archiveData.chapter5Closing.map(p => `
+        <p>${escapeHtml(p)}</p>
+      `).join('');
+    }
+
+    function renderEnvelopes() {
+      document.getElementById('envelopes-grid').innerHTML = archiveData.envelopes.map((env, idx) => `
+        <div class="envelope-wrapper">
+          <button onclick="openEnvelopeModal(${idx})" class="envelope-card w-full text-left bg-[#FAF8F6] hairline-border relative overflow-hidden pt-16 pb-7 px-6 shadow-2xs transition-all duration-300 group">
+            <!-- Envelope Top Flap SVG -->
+            <div class="envelope-flap absolute top-0 left-0 right-0 h-14 pointer-events-none">
+              <svg viewBox="0 0 300 60" preserveAspectRatio="none" class="w-full h-full">
+                <polygon points="0,0 300,0 150,56" fill="#FFFFFF" stroke="rgba(164,22,42,0.22)" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <!-- Wax Seal -->
+            <div class="w-9 h-9 rounded-full bg-[#A4162A] text-white flex items-center justify-center mx-auto -mt-8 mb-4 relative z-10 shadow-xs group-hover:scale-110 transition-transform">
+              <span class="font-literary italic text-xs">${escapeHtml(env.label)}</span>
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.26em] text-[#99918F] text-center mb-1">Letter ${escapeHtml(env.label)}</p>
+            <h3 class="font-editorial text-lg sm:text-xl text-[#292323] text-center group-hover:text-[#A4162A] transition-colors">${escapeHtml(env.title)}</h3>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openEnvelopeModal(idx) {
+      const env = archiveData.envelopes[idx];
+      if (!env) return;
+      document.getElementById('modal-env-number').textContent = `Envelope ${env.label}`;
+      document.getElementById('modal-env-title').textContent = env.title;
+      document.getElementById('modal-env-body').innerHTML = env.body.map((p, i) => `
+        <p class="${i === 0 ? 'editorial-dropcap' : ''}">${escapeHtml(p)}</p>
+      `).join('');
+
+      const modal = document.getElementById('envelope-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEnvelopeModal() {
+      const modal = document.getElementById('envelope-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderSmallestThings() {
+      const cats = ['All', ...archiveData.smallestCategories];
+      document.getElementById('memory-categories').innerHTML = cats.map(cat => {
+        const isActive = activeMemoryCategory === cat;
+        return `
+          <button onclick="filterSmallestThings('${cat.replace(/'/g, "\\'")}')" class="px-4 py-2 text-xs tracking-[0.16em] uppercase font-literary transition-all border ${isActive ? 'bg-[#A4162A] text-white border-[#A4162A]' : 'bg-white text-[#292323] border-[#A4162A]/25 hover:border-[#A4162A]'}">
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+
+      const filtered = activeMemoryCategory === 'All'
+        ? archiveData.smallestEntries
+        : archiveData.smallestEntries.filter(e => e.category === activeMemoryCategory);
+
+      document.getElementById('memory-entries-grid').innerHTML = filtered.map(entry => `
+        <div class="bg-white hairline-border p-6 sm:p-7 shadow-2xs">
+          <span class="text-[10px] uppercase tracking-[0.24em] text-[#A4162A] block mb-2">${escapeHtml(entry.category)}</span>
+          <h3 class="font-editorial text-xl text-[#292323] mb-2">${escapeHtml(entry.title)}</h3>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-[#292323]/85">${escapeHtml(entry.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function filterSmallestThings(cat) {
+      activeMemoryCategory = cat;
+      renderSmallestThings();
+    }
+
+    function renderWhatIfs() {
+      const icons = {
+        coffee: `<circle cx="24" cy="26" r="10"/><path d="M34 22 h5 a4 4 0 0 1 0 8 h-5"/><path d="M18 12 c0-3 3-3 3-6 M25 12 c0-3 3-3 3-6"/>`,
+        walk: `<path d="M10 34 Q24 22 38 34"/><circle cx="24" cy="16" r="5"/>`,
+        food: `<circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="7" stroke-dasharray="2 2"/>`,
+        cinema: `<rect x="10" y="14" width="28" height="20" rx="2"/><polygon points="21,20 29,24 21,28"/>`,
+        afternoon: `<circle cx="24" cy="24" r="7"/><path d="M24 10 v4 M24 34 v4 M10 24 h4 M34 24 h4"/>`,
+        silence: `<path d="M14 28 C18 20, 30 20, 34 28"/><circle cx="18" cy="18" r="1.5" fill="currentColor"/><circle cx="30" cy="18" r="1.5" fill="currentColor"/>`
+      };
+
+      document.getElementById('what-ifs-grid').innerHTML = archiveData.whatIfs.map(item => `
+        <div class="bg-[#FAF8F6] hairline-border p-8 flex gap-5 items-start">
+          <svg viewBox="0 0 48 48" class="w-11 h-11 text-[#A4162A] shrink-0" fill="none" stroke="currentColor" stroke-width="1.4">
+            ${icons[item.icon] || icons.afternoon}
+          </svg>
+          <div>
+            <h3 class="font-editorial text-2xl text-[#292323] mb-2">${escapeHtml(item.title)}</h3>
+            <p class="text-sm sm:text-[15px] leading-relaxed text-[#292323]/85">${escapeHtml(item.text)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRoseGarden() {
+      const container = document.getElementById('roses-container');
+      container.innerHTML = archiveData.roses.map((rose, idx) => {
+        const isBloomed = gardenFullBloom || visitedChapters.has(rose.id);
+        return `
+          <button onclick="selectRose(${idx})" class="group flex flex-col items-center text-center focus:outline-none">
+            <div class="w-16 h-24 sm:w-20 sm:h-28 transition-transform duration-500 ${isBloomed ? 'scale-100 opacity-100' : 'scale-90 opacity-60'} group-hover:scale-110">
+              <svg viewBox="0 0 80 110" class="w-full h-full">
+                <path d="M40 48 C39 70, 41 88, 39 104" stroke="#751B2B" stroke-width="1.5" fill="none"/>
+                <path d="M40 72 C30 68, 24 72, 22 78 C29 80, 36 77, 40 72 Z" fill="none" stroke="#A4162A" stroke-width="1.1"/>
+                ${isBloomed ? `
+                  <g class="rose-bloom">
+                    <circle cx="40" cy="30" r="16" fill="#A4162A" opacity="0.18" stroke="#A4162A" stroke-width="1.3"/>
+                    <circle cx="40" cy="30" r="10" fill="#A4162A" opacity="0.4" stroke="#751B2B" stroke-width="1.2"/>
+                    <circle cx="40" cy="30" r="4.5" fill="#751B2B"/>
+                  </g>
+                ` : `
+                  <path d="M33 34 C33 22, 47 22, 47 34 C47 41, 33 41, 33 34 Z" fill="#C77C85" opacity="0.35" stroke="#A4162A" stroke-width="1.2"/>
+                `}
+              </svg>
+            </div>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-[#292323] group-hover:text-[#A4162A] mt-2 font-literary font-semibold">${escapeHtml(rose.label)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectRose(idx) {
+      const rose = archiveData.roses[idx];
+      if (!rose) return;
+      visitedChapters.add(rose.id);
+      renderRoseGarden();
+      document.getElementById('rose-note-label').textContent = `Rose ${idx + 1}: ${rose.label}`;
+      document.getElementById('rose-note-text').textContent = `“${rose.note}”`;
+    }
+
+    function bloomAllRoses() {
+      gardenFullBloom = true;
+      renderRoseGarden();
+      document.getElementById('bloom-all-btn').textContent = "All Seven Roses in Full Bloom";
+    }
+
+    function renderSecret() {
+      document.getElementById('secret-title').textContent = archiveData.secretTitle;
+      document.getElementById('secret-body').innerHTML = archiveData.secretParagraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+    }
+
+    function openSecretModal() {
+      const modal = document.getElementById('secret-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSecretModal() {
+      const modal = document.getElementById('secret-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderFinalChapter() {
+      document.getElementById('final-title').textContent = archiveData.finalTitle;
+      document.getElementById('final-letter-body').innerHTML = archiveData.finalParagraphs.map((p, idx) => `
+        <p class="${idx === 0 ? 'editorial-dropcap' : ''} ${p.includes("don't become a stranger") ? 'font-editorial italic text-2xl text-[#A4162A] text-center py-3' : ''}">${escapeHtml(p)}</p>
+      `).join('');
+    }
+
+    // =========================================================================
+    // NAVIGATION, SCROLLING & AMBIENT EFFECTS
+    // =========================================================================
+    function enterWorld() {
+      const prologue = document.getElementById('prologue');
+      if (prologue) {
+        prologue.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDrawer(open) {
+      const drawer = document.getElementById('chapter-drawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function jumpToSection(id) {
+      toggleDrawer(false);
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function initFloatingPetals() {
+      const container = document.getElementById('petals-container');
+      const petalCount = 11;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'floating-petal';
+        const left = Math.random() * 100;
+        const duration = 16 + Math.random() * 16;
+        const delay = Math.random() * 14;
+        const size = 10 + Math.random() * 10;
+
+        petal.style.left = `${left}vw`;
+        petal.style.animationDuration = `${duration}s`;
+        petal.style.animationDelay = `-${delay}s`;
+        petal.innerHTML = `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="#A4162A" opacity="0.28">
+            <path d="M12 2 C6 7, 4 14, 12 22 C20 14, 18 7, 12 2 Z"/>
+          </svg>
+        `;
+        container.appendChild(petal);
+      }
+    }
+
+    function initObserversAndScroll() {
+      // IntersectionObserver for section reveals and rose garden progress
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            const chId = entry.target.getAttribute('data-chapter');
+            if (chId && !visitedChapters.has(chId)) {
+              visitedChapters.add(chId);
+              localStorage.setItem(VISITED_KEY, JSON.stringify([...visitedChapters]));
+              renderRoseGarden();
+            }
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-section').forEach(sec => observer.observe(sec));
+
+      // Scroll progress & floating header
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        document.getElementById('reading-progress').style.width = `${progress}%`;
+
+        const floatingNav = document.getElementById('floating-nav');
+        const backToTop = document.getElementById('back-to-top');
+
+        if (scrollTop > window.innerHeight * 0.45) {
+          floatingNav.classList.remove('opacity-0', 'pointer-events-none');
+          backToTop.classList.remove('opacity-0', 'pointer-events-none');
+        } else {
+          floatingNav.classList.add('opacity-0', 'pointer-events-none');
+          backToTop.classList.add('opacity-0', 'pointer-events-none');
+        }
+      }, { passive: true });
+    }
+
+    // =========================================================================
+    // PRIVATE CURATOR ADMIN DASHBOARD (FOR TOBBY ASH)
+    // =========================================================================
+    let currentAdminTab = 'letters';
+
+    function openCuratorGate() {
+      const modal = document.getElementById('curator-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('curator-login-box').classList.remove('hidden');
+      document.getElementById('curator-studio-box').classList.add('hidden');
+      document.getElementById('curator-pass-input').value = '';
+      document.getElementById('curator-login-error').classList.add('hidden');
+    }
+
+    function closeCuratorModal() {
+      const modal = document.getElementById('curator-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (window.location.hash === '#curator') {
+        history.replaceState(null, '', window.location.pathname);
+      }
+    }
+
+    function verifyCuratorPass() {
+      const input = document.getElementById('curator-pass-input').value;
+      const expected = localStorage.getItem(PASSCODE_KEY) || 'tobby2026';
+      if (input === expected) {
+        document.getElementById('curator-login-box').classList.add('hidden');
+        document.getElementById('curator-studio-box').classList.remove('hidden');
+        switchAdminTab('letters');
+      } else {
+        document.getElementById('curator-login-error').classList.remove('hidden');
+      }
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.className = "admin-tab-btn text-left px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] bg-[#A4162A] text-white";
+        } else {
+          btn.className = "admin-tab-btn text-left px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] text-[#292323] hover:bg-[#FAF8F6]";
+        }
+      });
+      renderAdminWorkspace();
+    }
+
+    function renderAdminWorkspace() {
+      const ws = document.getElementById('admin-workspace');
+
+      if (currentAdminTab === 'letters') {
+        ws.innerHTML = `
+          <div class="bg-white hairline-border p-6 space-y-4">
+            <h4 class="font-editorial text-lg text-[#A4162A]">Prologue: Opening Letter</h4>
+            <input type="text" value="${escapeAttr(archiveData.prologueTitle)}" oninput="archiveData.prologueTitle=this.value" class="w-full p-2.5 border border-[#A4162A]/25 text-sm font-editorial"/>
+            <textarea rows="8" oninput="archiveData.prologueParagraphs=this.value.split('\\n\\n').filter(Boolean)" class="w-full p-3 border border-[#A4162A]/25 text-sm leading-relaxed">${escapeHtml(archiveData.prologueParagraphs.join('\n\n'))}</textarea>
+            <p class="text-[11px] text-[#99918F]">Separate paragraphs with a blank line.</p>
+          </div>
+
+          <div class="bg-white hairline-border p-6 space-y-4">
+            <h4 class="font-editorial text-lg text-[#A4162A]">Chapter V: If You Ever Wondered</h4>
+            <input type="text" value="${escapeAttr(archiveData.chapter5Title)}" oninput="archiveData.chapter5Title=this.value" class="w-full p-2.5 border border-[#A4162A]/25 text-sm font-editorial"/>
+            <textarea rows="6" oninput="archiveData.chapter5Opening=this.value.split('\\n\\n').filter(Boolean)" class="w-full p-3 border border-[#A4162A]/25 text-sm leading-relaxed">${escapeHtml(archiveData.chapter5Opening.join('\n\n'))}</textarea>
+          </div>
+
+          <div class="bg-white hairline-border p-6 space-y-4">
+            <h4 class="font-editorial text-lg text-[#A4162A]">The Final Chapter</h4>
+            <input type="text" value="${escapeAttr(archiveData.finalTitle)}" oninput="archiveData.finalTitle=this.value" class="w-full p-2.5 border border-[#A4162A]/25 text-sm font-editorial"/>
+            <textarea rows="8" oninput="archiveData.finalParagraphs=this.value.split('\\n\\n').filter(Boolean)" class="w-full p-3 border border-[#A4162A]/25 text-sm leading-relaxed">${escapeHtml(archiveData.finalParagraphs.join('\n\n'))}</textarea>
+          </div>
+        `;
+      } else if (currentAdminTab === 'cards') {
+        ws.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h4 class="font-editorial text-xl text-[#292323]">Chapter II: Interactive Memory Cards</h4>
+            <button onclick="addLittleThingCard()" class="px-3.5 py-2 bg-[#A4162A] text-white text-xs uppercase tracking-[0.18em]">+ Add Card</button>
+          </div>
+          <div class="space-y-4">
+            ${archiveData.littleThings.map((c, i) => `
+              <div class="bg-white hairline-border p-5 space-y-3">
+                <div class="flex justify-between gap-2">
+                  <input type="text" value="${escapeAttr(c.prompt)}" oninput="archiveData.littleThings[${i}].prompt=this.value" class="flex-1 p-2 border border-[#A4162A]/25 text-sm font-semibold"/>
+                  <button onclick="archiveData.littleThings.splice(${i},1); renderAdminWorkspace();" class="text-xs text-[#A4162A] px-2">Remove</button>
+                </div>
+                <textarea rows="2" oninput="archiveData.littleThings[${i}].confession=this.value" class="w-full p-2 border border-[#A4162A]/25 text-sm">${escapeHtml(c.confession)}</textarea>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentAdminTab === 'envelopes') {
+        ws.innerHTML = `
+          <h4 class="font-editorial text-xl text-[#292323]">Chapter VI: Letters for Whenever (10 Envelopes)</h4>
+          <div class="space-y-4">
+            ${archiveData.envelopes.map((env, i) => `
+              <div class="bg-white hairline-border p-5 space-y-3">
+                <input type="text" value="${escapeAttr(env.title)}" oninput="archiveData.envelopes[${i}].title=this.value" class="w-full p-2 border border-[#A4162A]/25 text-sm font-semibold"/>
+                <textarea rows="4" oninput="archiveData.envelopes[${i}].body=this.value.split('\\n\\n').filter(Boolean)" class="w-full p-2 border border-[#A4162A]/25 text-sm">${escapeHtml(env.body.join('\n\n'))}</textarea>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentAdminTab === 'memories') {
+        ws.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h4 class="font-editorial text-xl text-[#292323]">Chapter VII: You Exist in the Smallest Things</h4>
+            <button onclick="addSmallestEntry()" class="px-3.5 py-2 bg-[#A4162A] text-white text-xs uppercase tracking-[0.18em]">+ Add Entry</button>
+          </div>
+          <div class="space-y-4">
+            ${archiveData.smallestEntries.map((entry, i) => `
+              <div class="bg-white hairline-border p-5 space-y-3">
+                <div class="flex flex-wrap gap-2 justify-between">
+                  <select onchange="archiveData.smallestEntries[${i}].category=this.value" class="p-2 border border-[#A4162A]/25 text-xs">
+                    ${archiveData.smallestCategories.map(cat => `<option value="${escapeAttr(cat)}" ${cat === entry.category ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('')}
+                  </select>
+                  <button onclick="archiveData.smallestEntries.splice(${i},1); renderAdminWorkspace();" class="text-xs text-[#A4162A]">Remove</button>
+                </div>
+                <input type="text" value="${escapeAttr(entry.title)}" oninput="archiveData.smallestEntries[${i}].title=this.value" class="w-full p-2 border border-[#A4162A]/25 text-sm font-semibold"/>
+                <textarea rows="2" oninput="archiveData.smallestEntries[${i}].text=this.value" class="w-full p-2 border border-[#A4162A]/25 text-sm">${escapeHtml(entry.text)}</textarea>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentAdminTab === 'garden') {
+        ws.innerHTML = `
+          <div class="bg-white hairline-border p-6 space-y-4">
+            <h4 class="font-editorial text-lg text-[#A4162A]">Rose Garden Notes</h4>
+            ${archiveData.roses.map((r, i) => `
+              <div class="space-y-1.5">
+                <label class="text-xs uppercase tracking-[0.2em] text-[#292323]">${escapeHtml(r.label)}</label>
+                <input type="text" value="${escapeAttr(r.note)}" oninput="archiveData.roses[${i}].note=this.value" class="w-full p-2 border border-[#A4162A]/25 text-sm"/>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-white hairline-border p-6 space-y-4">
+            <h4 class="font-editorial text-lg text-[#A4162A]">Hidden Secret Heart Message</h4>
+            <input type="text" value="${escapeAttr(archiveData.secretTitle)}" oninput="archiveData.secretTitle=this.value" class="w-full p-2 border border-[#A4162A]/25 text-sm font-semibold"/>
+            <textarea rows="5" oninput="archiveData.secretParagraphs=this.value.split('\\n\\n').filter(Boolean)" class="w-full p-2 border border-[#A4162A]/25 text-sm">${escapeHtml(archiveData.secretParagraphs.join('\n\n'))}</textarea>
+          </div>
+        `;
+      } else if (currentAdminTab === 'settings') {
+        ws.innerHTML = `
+          <div class="bg-white hairline-border p-6 space-y-4">
+            <h4 class="font-editorial text-lg text-[#A4162A]">Change Curator Passcode</h4>
+            <div class="flex gap-3">
+              <input id="new-passcode-input" type="text" placeholder="Enter new passcode" class="flex-1 p-2.5 border border-[#A4162A]/25 text-sm"/>
+              <button onclick="updateCuratorPasscode()" class="px-4 py-2 bg-[#A4162A] text-white text-xs uppercase tracking-[0.2em]">Update</button>
+            </div>
+          </div>
+
+          <div class="bg-white hairline-border p-6 space-y-4">
+            <h4 class="font-editorial text-lg text-[#A4162A]">Backup & Restore Archive</h4>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="exportArchiveJSON()" class="px-4 py-2 border border-[#A4162A] text-[#A4162A] text-xs uppercase tracking-[0.2em] hover:bg-[#A4162A] hover:text-white">Download JSON Backup</button>
+              <button onclick="resetArchiveDefaults()" class="px-4 py-2 border border-[#292323]/30 text-[#292323] text-xs uppercase tracking-[0.2em] hover:bg-[#FAF8F6]">Restore Original Draft</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function addLittleThingCard() {
+      const nextNum = String(archiveData.littleThings.length + 1).padStart(2, '0');
+      archiveData.littleThings.push({
+        tag: `${nextNum} &bull; Memory`,
+        prompt: "A New Little Moment",
+        confession: "Write your personal note here..."
+      });
+      renderAdminWorkspace();
+    }
+
+    function addSmallestEntry() {
+      archiveData.smallestEntries.unshift({
+        category: archiveData.smallestCategories[0],
+        title: "New Quiet Detail",
+        text: "Write what reminds you of Ivy..."
+      });
+      renderAdminWorkspace();
+    }
+
+    function saveCuratorChanges() {
+      saveArchiveData();
+      renderAll();
+      const toast = document.getElementById('save-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+
+    function updateCuratorPasscode() {
+      const val = document.getElementById('new-passcode-input').value.trim();
+      if (val.length >= 4) {
+        localStorage.setItem(PASSCODE_KEY, val);
+        document.getElementById('new-passcode-input').value = '';
+        saveCuratorChanges();
+      }
+    }
+
+    function exportArchiveJSON() {
+      const blob = new Blob([JSON.stringify(archiveData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'somewhere-between-us-archive.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetArchiveDefaults() {
+      archiveData = JSON.parse(JSON.stringify(DEFAULT_ARCHIVE_DATA));
+      saveCuratorChanges();
+      renderAdminWorkspace();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      initFloatingPetals();
+      initObserversAndScroll();
+      if (window.location.hash === '#curator') {
+        openCuratorGate();
+      }
+    });
+  </script>
+</body>
+</html>
